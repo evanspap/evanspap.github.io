@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Istanbul - Hagia Sophia and the Golden Horn</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ffd49a;overflow:hidden;font:600 13px system-ui;color:#fffaee;user-select:none}canvas{display:block;touch-action:none}nav,aside{position:fixed;bottom:20px;display:flex;align-items:center;gap:4px;padding:6px;background:#132837ec;border:1px solid #fff6dc55;border-radius:17px;box-shadow:0 7px 27px #241c2540;backdrop-filter:blur(16px)}nav{left:50%;transform:translateX(-50%)}aside{right:20px}button,select{font:inherit;color:inherit;cursor:pointer;height:39px;display:flex;justify-content:center;align-items:center;border:none;background:transparent;border-radius:11px;padding:0 10px}option{background:#172c3c}button:hover,select:hover{background:#ffffff24}button:active{transform:scale(.96)}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}label{padding:0 9px;display:flex;gap:8px;align-items:center}input{width:72px;accent-color:#ffbf68;cursor:pointer}i{background:#fff5d637;height:25px;width:1px}#light{color:#ffd28e}.hide nav,.hide aside{display:none}.hide canvas{cursor:crosshair}
@@ -1092,4 +1092,39 @@ function draw(){
 let last=-1
 function loop(ms){if(last>=0)time+=min(.095,(ms-last)/1000);last=ms;draw();requestAnimationFrame(loop)}
 draw();requestAnimationFrame(loop)
-</script></body></html>
+</script><!-- Full-screen button for phones and tablets (iPhone: Add to Home Screen hint) -->
+<style>
+#fs-btn{position:fixed;z-index:2147483000;top:calc(64px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,22,28,.62);color:#fff;display:none;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,.3);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fs-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (pointer:coarse){#fs-btn{display:flex}}
+#fs-tip{position:fixed;z-index:2147483001;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,86vw);padding:16px 18px;border-radius:14px;background:rgba(20,22,28,.94);color:#fff;font:15px/1.45 -apple-system,system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.45);display:none}
+</style>
+<button id="fs-btn" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"></svg></button>
+<div id="fs-tip" role="dialog" aria-live="polite"></div>
+<script>
+(()=>{
+ const d=document,el=d.documentElement,btn=d.getElementById('fs-btn'),tip=d.getElementById('fs-tip');
+ const req=el.requestFullscreen||el.webkitRequestFullscreen,exit=d.exitFullscreen||d.webkitExitFullscreen;
+ const current=()=>d.fullscreenElement||d.webkitFullscreenElement;
+ const stop=e=>e.stopPropagation();
+ for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','touchstart','touchmove','touchend','click','dblclick','wheel'])for(const x of [btn,tip])x.addEventListener(n,stop);
+ const showTip=()=>{tip.innerHTML='Full screen on iPhone: tap <b>Share</b> and then <b>Add to Home Screen</b>, then open the page from its new icon.<br><span style="opacity:.65;font-size:13px">Tap to close</span>';tip.style.display='block'};
+ tip.addEventListener('click',()=>tip.style.display='none');
+ const ownButton=d.getElementById('expand');
+ if(ownButton||matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+  btn.remove();
+  // A page with its own full-screen button only needs the iPhone fallback.
+  if(ownButton&&!req)ownButton.addEventListener('click',e=>{e.stopImmediatePropagation();showTip()},true);
+  return;
+ }
+ const icon=()=>{const on=!!current();btn.firstChild.innerHTML=on?'<path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/>':'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>';btn.setAttribute('aria-label',on?'Exit full screen':'Full screen');btn.title=btn.getAttribute('aria-label')};
+ icon();d.addEventListener('fullscreenchange',icon);d.addEventListener('webkitfullscreenchange',icon);
+ btn.addEventListener('click',()=>{
+  btn.blur();
+  if(current())exit.call(d);
+  else if(req){const p=req.call(el);if(p&&p.catch)p.catch(showTip)}
+  else showTip();
+ });
+})();
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Wreck the City - Demolition Physics Playground</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Wreck the City - Demolition Physics Playground</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#afdeee;color:white;font:600 14px Arial,sans-serif;user-select:none}canvas{display:block;touch-action:none}section,nav,aside{position:fixed;display:flex;align-items:center;gap:6px}section,nav,.panel{background:#102233ef;border:1px solid #ffffff36;border-radius:19px;box-shadow:0 6px 22px #10202b40;padding:7px;backdrop-filter:blur(12px)}
 section{top:20px;left:20px;padding:12px 18px;gap:15px}strong{font-size:25px;letter-spacing:-1px;font-variant-numeric:tabular-nums}small{display:block;color:#bbcdd9;font:bold 10px Arial;letter-spacing:1.6px}b{color:#ffcd43}section b{font:bold 20px Arial;border-left:1px solid #ffffff38;padding-left:13px}
@@ -586,4 +586,39 @@ onkeydown=e=>{if(e.code=='Space'){e.preventDefault();keys.Space=true}
  if(!flight.active&&['KeyA','KeyD','KeyW','KeyS'].includes(e.code)){branch();keys[e.code]=true}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{release();for(let k in keys)keys[k]=false}
 updatePins();requestAnimationFrame(loop)
-</script></html>
+</script><!-- Full-screen button for phones and tablets (iPhone: Add to Home Screen hint) -->
+<style>
+#fs-btn{position:fixed;z-index:2147483000;top:calc(64px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,22,28,.62);color:#fff;display:none;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,.3);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fs-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (pointer:coarse){#fs-btn{display:flex}}
+#fs-tip{position:fixed;z-index:2147483001;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,86vw);padding:16px 18px;border-radius:14px;background:rgba(20,22,28,.94);color:#fff;font:15px/1.45 -apple-system,system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.45);display:none}
+</style>
+<button id="fs-btn" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"></svg></button>
+<div id="fs-tip" role="dialog" aria-live="polite"></div>
+<script>
+(()=>{
+ const d=document,el=d.documentElement,btn=d.getElementById('fs-btn'),tip=d.getElementById('fs-tip');
+ const req=el.requestFullscreen||el.webkitRequestFullscreen,exit=d.exitFullscreen||d.webkitExitFullscreen;
+ const current=()=>d.fullscreenElement||d.webkitFullscreenElement;
+ const stop=e=>e.stopPropagation();
+ for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','touchstart','touchmove','touchend','click','dblclick','wheel'])for(const x of [btn,tip])x.addEventListener(n,stop);
+ const showTip=()=>{tip.innerHTML='Full screen on iPhone: tap <b>Share</b> and then <b>Add to Home Screen</b>, then open the page from its new icon.<br><span style="opacity:.65;font-size:13px">Tap to close</span>';tip.style.display='block'};
+ tip.addEventListener('click',()=>tip.style.display='none');
+ const ownButton=d.getElementById('expand');
+ if(ownButton||matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+  btn.remove();
+  // A page with its own full-screen button only needs the iPhone fallback.
+  if(ownButton&&!req)ownButton.addEventListener('click',e=>{e.stopImmediatePropagation();showTip()},true);
+  return;
+ }
+ const icon=()=>{const on=!!current();btn.firstChild.innerHTML=on?'<path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/>':'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>';btn.setAttribute('aria-label',on?'Exit full screen':'Full screen');btn.title=btn.getAttribute('aria-label')};
+ icon();d.addEventListener('fullscreenchange',icon);d.addEventListener('webkitfullscreenchange',icon);
+ btn.addEventListener('click',()=>{
+  btn.blur();
+  if(current())exit.call(d);
+  else if(req){const p=req.call(el);if(p&&p.catch)p.catch(showTip)}
+  else showTip();
+ });
+})();
+</script>
+</html>
