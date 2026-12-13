@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Prompts · Project Gallery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101317;color:#f4f4ef;font-family:"Segoe UI",sans-serif}
+main{width:min(1120px,91%);margin:auto;padding:clamp(24px,5vh,64px) 0}
+header,article{display:flex;align-items:center;gap:16px}
+header{margin-bottom:28px}
+svg{width:44px;color:#8de4ca}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em}
+header p{margin-left:auto;font-size:14px;color:#8de4ca}
+.home{display:inline-block;margin-bottom:18px;border:0;background:none;border-radius:0;font-size:14px;color:#8de4ca}
+.home:hover{background:none;text-decoration:underline}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+a{display:block;overflow:hidden;border-radius:16px;border:1px solid #343a41;background:#1b2026;text-decoration:none;color:inherit;transition:border-color .2s}
+img{display:block;width:100%;height:clamp(165px,26vh,290px);object-fit:cover}
+article{padding:16px 20px 18px}
+h2{font-size:22px;letter-spacing:-.02em}
+article p{font-size:15px;color:#b7bec7;margin-top:4px}
+article:after{content:"→";margin-left:auto;font-size:23px;color:#8de4ca}
+a:hover,a:focus-visible{border-color:#8de4ca;background:#202c30}
+@media(max-width:720px){nav{grid-template-columns:1fr;gap:16px}img{height:auto;aspect-ratio:2}header{gap:10px;margin-bottom:18px}svg{width:32px}article{padding:14px}h2{font-size:20px}}
+</style>
+<main>
+<a class="home" href="../index.html">← Evangelos Papadopoulos</a>
+<header>
+<svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 2 38 12v20L20 42 2 32V12Z M2 12l18 10 18-10M20 22v20M11 7l18 10v10"/></svg>
+<h1>3D Prompts</h1><p>5 projects</p>
+</header>
+<nav aria-label="3D projects">
+<a href="giza-plateau.html">
+<img loading="lazy" src="thumbs/giza-plateau.jpg" alt="">
+<article><div><h2>Giza Plateau</h2><p>The Pyramids of Giza</p></div></article>
+</a>
+<a href="istanbul.html">
+<img loading="lazy" src="thumbs/istanbul.jpg" alt="">
+<article><div><h2>Istanbul</h2><p>Hagia Sophia and the Golden Horn</p></div></article>
+</a>
+<a href="knossos.html">
+<img loading="lazy" src="thumbs/knossos.jpg" alt="">
+<article><div><h2>Knossos</h2><p>Bull-leaping at Knossos</p></div></article>
+</a>
+<a href="pompeii.html">
+<img loading="lazy" src="thumbs/pompeii.jpg" alt="">
+<article><div><h2>Pompeii</h2><p>The last morning of Pompeii</p></div></article>
+</a>
+<a href="wreck-the-city.html">
+<img loading="lazy" src="thumbs/wreck-the-city.jpg" alt="">
+<article><div><h2>Wreck the City</h2><p>Demolition simulator</p></div></article>
+</a>
+</nav>
+</main>
+</html>
